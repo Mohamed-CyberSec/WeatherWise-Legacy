@@ -96,7 +96,6 @@ class WeatherPredictor:
             traceback.print_exc()
             return self._fallback(f)
 
-    # 🚀 الدالة الجديدة السريعة (Batching)
     def predict_batch(self, features_list: list[dict]) -> list[dict]:
         """يعمل DataFrame واحد لكل الساعات بدل تكراره 24 مرة"""
         if not self.is_loaded:
@@ -105,7 +104,7 @@ class WeatherPredictor:
         try:
             import pandas as pd
             
-            # بناء 3 جداول فقط للـ 24 ساعة كلها
+            
             schema_c = self.schemas.get("clothing", {})
             f_names_c = schema_c.get("features")
             df_c = pd.DataFrame([{k: f.get(k) for k in f_names_c} for f in features_list], columns=f_names_c) if f_names_c else pd.DataFrame(features_list)
@@ -118,7 +117,7 @@ class WeatherPredictor:
             f_names_s = schema_s.get("features")
             df_s = pd.DataFrame([{k: f.get(k) for k in f_names_s} for f in features_list], columns=f_names_s) if f_names_s else pd.DataFrame(features_list)
 
-            # تنفيذ التوقع دفعة واحدة
+          
             c_preds = self.models["clothing"].predict(df_c)
             
             umbrella_model = self.models["umbrella"]
@@ -130,7 +129,7 @@ class WeatherPredictor:
                 
             s_preds = self.models["suitability"].predict(df_s)
 
-            # تجميع النتائج
+           
             results = []
             for i in range(len(features_list)):
                 s_score = float(s_preds[i])

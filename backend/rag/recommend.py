@@ -12,12 +12,12 @@ from services.prompt_template import (
     build_recommend_user_prompt,
 )
 
-# استيراد الأدوات اللي عملناها
+
 from .utils import process_24h_forecast, _weather_effect
 
 router = APIRouter(prefix="/recommend")
 
-# ننشئ الـ executor بره عشان نستخدمه في كل الطلبات
+
 executor = ThreadPoolExecutor(max_workers=4)
 
 def _rule_based_tip(city: str, result: dict, features: dict) -> str:
@@ -46,7 +46,7 @@ async def get_recommendation(city: str):
     print(f"\n--- Bismillah! Profiling Request for: {city} ---")
     t_total_start = time.time()
 
-    # 1. جلب البيانات (خطوة أولية لا بد منها)
+    
     t_weather_start = time.time()
     weather_data = await fetch_current_weather(city)
     t_weather_end = round(time.time() - t_weather_start, 2)
@@ -63,7 +63,7 @@ async def get_recommendation(city: str):
     result = predictor.predict(features)
     t_ml_current_end = round(time.time() - t_ml_current_start, 2)
 
-    # 3. تجهيز بيانات الـ LLM
+  
     system_prompt = build_recommend_system_prompt()
     prompt_weather_context = {
         "location":             weather_data["location"],
@@ -75,14 +75,14 @@ async def get_recommendation(city: str):
     user_prompt  = build_recommend_user_prompt(prompt_weather_context, result)
     fallback_tip = _rule_based_tip(weather_data["location"], result, features)
 
-    # 4. 🔥 قياس التوازي (LLM و 24h Loop)
+   
     loop = asyncio.get_event_loop()
     
-    # سنستخدم هذه المتغيرات لقياس الوقت داخل المهام
+   
     t_llm_start = time.time()
     t_loop_start = time.time()
 
-    # دالة وسيطة لقياس وقت الـ LLM
+    
     async def timed_llm():
         res = await generate_recommendation_tip(system_prompt, user_prompt, fallback_tip)
         return res, round(time.time() - t_llm_start, 2)

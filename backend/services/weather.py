@@ -13,10 +13,10 @@ HOURLY_FIELDS = (
     "wind_speed_10m,cloud_cover,weather_code"
 )
 
-# ✅ Cache للـ geocoding
+
 _geo_cache = {}
 
-# ✅ Client واحد مشترك بدل ما يتعمل في كل request
+
 _client = httpx.AsyncClient(
     timeout=10.0,
     headers={"Accept-Encoding": "gzip"},
@@ -43,7 +43,7 @@ async def fetch_current_weather(city_name: str) -> dict:
 
     city_key = city_name.lower()
 
-    # ✅ Geocoding مع cache
+  
     if city_key in _geo_cache:
         loc = _geo_cache[city_key]
     else:

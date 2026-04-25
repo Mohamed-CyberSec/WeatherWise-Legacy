@@ -55,7 +55,7 @@ def normalize_to_model_features(
     is_thunderstorm = 1 if code in (95, 96, 99) else 0
 
     return {
-        # Categorical columns from model schema.
+        
         "station_id": "live_api",
         "station_name": "open_meteo",
         "climate_zone": "unknown",
@@ -63,7 +63,7 @@ def normalize_to_model_features(
         "precipitation_type": precip_type,
         "weather_condition": weather_condition,
         "road_surface": "unknown",
-        # Numeric columns from model schema.
+        
         "latitude": float(latitude),
         "longitude": float(longitude),
         "elevation_m": float(raw_weather.get("elevation_m", 0.0)),
