@@ -40,10 +40,9 @@ async def chat(req: ChatRequest):
         longitude=weather_data["longitude"],
     )
 
-    # 3. ML tahmini
+   
     prediction = predictor.predict(features)
 
-    # 4. LLM context
     weather_context = {
         "city":          weather_data["location"],
         "country":       weather_data["country"],
@@ -52,11 +51,10 @@ async def chat(req: ChatRequest):
         "weather_raw":   weather_data["current_raw"],
     }
 
-    # 5. Prompt
     system_prompt = build_chat_system_prompt()
     user_prompt   = build_chat_user_prompt(question, weather_context, prediction)
 
-    # 6. Fallback metin
+    
     umbrella_text = "Take an umbrella." if prediction.get("umbrella_needed") else "You likely do not need an umbrella."
     score_f = float(prediction.get("suitability_score", 7) or 7)
     if score_f >= 8:
@@ -74,8 +72,7 @@ async def chat(req: ChatRequest):
         f"{umbrella_text} {suitability_text}"
     )
 
-    # 7. LLM
-    # ⚠️ التعديل الجراحي هنا: إضافة await
+    
     llm_output = await generate_chat_answer(system_prompt, user_prompt, fallback_text)
 
     return {
